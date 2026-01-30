@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Prediction</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            border-radius: 15px;
+        }
+        .card-header {
+            background: #4c51bf;
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        .btn-custom {
+            background: #4c51bf;
+            color: white;
+        }
+        .btn-custom:hover {
+            background: #434190;
+        }
+        .result-box {
+            background: #f0fff4;
+            border-left: 5px solid #38a169;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-7">
+            <div class="card shadow-lg">
+
+                <div class="card-header text-center">
+                    <h3>🏠 House Price Prediction</h3>
+                    <p class="mb-0">Enter property details to estimate price</p>
+                </div>
+
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+                                <label class="form-label">Bedrooms</label>
+                                <input type="number" step="any" name="bedrooms" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Bathrooms</label>
+                                <input type="number" step="any" name="bathrooms" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Floors</label>
+                                <input type="number" step="any" name="floors" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Living Area (sqft)</label>
+                                <input type="number" name="sqft_living" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Lot Area (sqft)</label>
+                                <input type="number" name="sqft_lot" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Sqft Above</label>
+                                <input type="number" name="sqft_above" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Sqft Basement</label>
+                                <input type="number" name="sqft_basement" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Waterfront (0/1)</label>
+                                <input type="number" name="waterfront" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">View (0–4)</label>
+                                <input type="number" name="view" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Condition (1–5)</label>
+                                <input type="number" name="condition" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Year Built</label>
+                                <input type="number" name="yr_built" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Year Renovated (0 if none)</label>
+                                <input type="number" name="yr_renovated" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">City (Encoded)</label>
+                                <input type="number" name="city" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Country (Encoded)</label>
+                                <input type="number" name="country" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-custom btn-lg">
+                                Predict Price
+                            </button>
+                        </div>
+                    </form>
+
+                    {% if prediction %}
+                    <div class="result-box text-center">
+                        💰 <strong>Estimated Price:</strong> ₹ {{ prediction }}
+                    </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
