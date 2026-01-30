@@ -14,29 +14,44 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 20px;
         }
+
         .card {
-            border-radius: 15px;
+            border-radius: 18px;
         }
+
         .card-header {
             background: #4c51bf;
             color: white;
-            border-radius: 15px 15px 0 0;
+            border-radius: 18px 18px 0 0;
+            text-align: center;
         }
+
         .btn-custom {
             background: #4c51bf;
             color: white;
+            font-weight: 500;
         }
+
         .btn-custom:hover {
             background: #434190;
         }
+
         .result-box {
             background: #f0fff4;
-            border-left: 5px solid #38a169;
+            border-left: 6px solid #38a169;
             padding: 15px;
             margin-top: 20px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 18px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #555;
         }
     </style>
 </head>
@@ -44,21 +59,23 @@
 
 <div class="container">
     <div class="row justify-content-center">
-        <div class="col-md-9 col-lg-7">
+        <div class="col-lg-10 col-xl-8">
             <div class="card shadow-lg">
 
-                <div class="card-header text-center">
+                <!-- Header -->
+                <div class="card-header">
                     <h3>🏠 House Price Prediction</h3>
-                    <p class="mb-0">Enter property details to estimate price</p>
+                    <p class="mb-0">Predict house prices using Machine Learning</p>
                 </div>
 
+                <!-- Body -->
                 <div class="card-body">
                     <form method="POST">
                         <div class="row g-3">
 
                             <div class="col-md-4">
                                 <label class="form-label">Bedrooms</label>
-                                <input type="number" step="any" name="bedrooms" class="form-control" required>
+                                <input type="number" name="bedrooms" class="form-control" required>
                             </div>
 
                             <div class="col-md-4">
@@ -92,17 +109,17 @@
                             </div>
 
                             <div class="col-md-4">
-                                <label class="form-label">Waterfront (0/1)</label>
+                                <label class="form-label">Waterfront (0 or 1)</label>
                                 <input type="number" name="waterfront" class="form-control" required>
                             </div>
 
                             <div class="col-md-4">
-                                <label class="form-label">View (0–4)</label>
+                                <label class="form-label">View (0 – 4)</label>
                                 <input type="number" name="view" class="form-control" required>
                             </div>
 
                             <div class="col-md-4">
-                                <label class="form-label">Condition (1–5)</label>
+                                <label class="form-label">Condition (1 – 5)</label>
                                 <input type="number" name="condition" class="form-control" required>
                             </div>
 
@@ -125,22 +142,30 @@
                                 <label class="form-label">Country (Encoded)</label>
                                 <input type="number" name="country" class="form-control" required>
                             </div>
+
                         </div>
 
                         <div class="d-grid mt-4">
                             <button type="submit" class="btn btn-custom btn-lg">
-                                Predict Price
+                                🔍 Predict Price
                             </button>
                         </div>
                     </form>
 
                     {% if prediction %}
                     <div class="result-box text-center">
-                        💰 <strong>Estimated Price:</strong> ₹ {{ prediction }}
+                        💰 <strong>Estimated House Price:</strong> ₹ {{ prediction }}
                     </div>
                     {% endif %}
-                </div>
 
+                    <!-- Footer -->
+                    <div class="footer">
+                        <hr>
+                        👩‍💻 <strong>Project by Syeda Nazneen</strong><br>
+                        <span class="text-muted">Data Scientist & NLP Engineer</span>
+                    </div>
+
+                </div>
             </div>
         </div>
     </div>
